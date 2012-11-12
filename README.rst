@@ -32,6 +32,26 @@ likely work with newer versions.
 - `DynamicistToolKit`__ (either checkout the ``dissertation`` tag or use the
   latest master)
 .. __: https://github.com/moorepants/DynamicistToolKit
+- `Yeadon `__
+.. __: https://github.com/fitze/yeadon.git
+
+Installation:
+=================
+Linux:
+------
++ Install all dependencies using PIP.
++ SciPy must be installed from their website.
++ Look at the dependencies for Yeadon, DynamicistToolKit and BicycleParameters to
+get all the other packages installed.
+
+Windows:
+--------
++ Install (latest PYTHONXY binary) [http://code.google.com/p/pythonxy/]
++ Install vPython [http://www.vpython.org/] - Yeadon needs it.
++ Get pip installed, which is used to install other required Python packages:
+     $ easy_install pip
+     $ pip install uncertainties #For example.
+
 
 Usage
 =====
@@ -48,7 +68,7 @@ Uncompress the file and it is ready for use.::
 
    $ bzip2 -d InstrumentedBicycleData.h5.bz2
 
-Now edit ``defaults.cfg`` and change ``pathToDatabase`` and
+Now copy ``defaults-example.cfg`` to ``defaults.cfg``,edit ``defaults.cfg`` and change ``pathToDatabase`` and
 ``pathToParameters`` to point to the downloaded and unzipped database file and
 the ``BicycleParameters`` data folder, respectively.
 
@@ -59,6 +79,12 @@ Open a python command prompt and import the module::
 First load the database as read-only::
 
     >>> dataset = bdp.DataSet()
+
+    
+The first time you open the InstrumentedBicycleData.h5 file, the taskTable table does not exist it it. Thus you need
+to run the following once off to make sure that it is created::
+	>>>dataset.open(mode='a')
+	>>>dataset.create_task_table()
 
 Now load a run::
 
